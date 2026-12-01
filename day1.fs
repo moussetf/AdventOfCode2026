@@ -1,43 +1,38 @@
 require sorting.fs
 
-: get ( u a-addr -- u ) swap cells + @ ;
-: set ( x u a-addr -- ) swap cells + ! ;
-
 \ Input
 
-10000 constant buflen
-create buf buflen cells allot
+100000 constant buflen
+create buf buflen allot
 
-: read-input-line ( c-addr u -- n flag )  \ the flag indicates if something was read
+: read-input-line ( c-addr u1 -- u2 flag )  \ the flag indicates if something was read
   stdin read-line throw over 0> and ;
 
 : read-number ( c-addr u -- u )
   0 0 2swap >number 2drop d>s ;
 
 1000 constant nbuckets
-create counts nbuckets cells allot
-create indices nbuckets cells allot
+nbuckets array counts
+nbuckets array indices
 
-: count-is-smaller ( u1 u2 -- f ) counts get swap counts get swap < ;
-: count-is-larger ( u1 u2 -- f ) counts get swap counts get swap > ;
+: count-is-smaller ( u1 u2 -- f ) counts @ swap counts @ swap < ;
+: count-is-larger ( u1 u2 -- f ) counts @ swap counts @ swap > ;
+: increment-count ( u ) dup counts @ 1+ swap counts ! ;
+: index-product ( ... u1 | u2 ) 1 swap 0 do swap indices @ * loop ;
 
 : solve
-  nbuckets 0 do 0 i counts set loop \ init counts
-  nbuckets 0 do i dup indices set loop \ init indices
+  nbuckets 0 do 0 i counts ! loop
+  nbuckets 0 do i i indices ! loop
 
   begin buf buflen read-input-line while
-    buf swap read-number ( u )
-    dup counts get 1+ swap counts set
-  repeat drop
+    buf swap read-number increment-count
+  repeat drop \ last count
 
-  indices nbuckets ['] count-is-larger array-sort
-  ." Part 1: " 0 indices get 1 indices get 2 indices get * * . cr
-  indices nbuckets ['] count-is-smaller array-sort
+  ['] indices >body nbuckets ['] count-is-larger array-sort
+  ." Part 1: " 0 1 2 3 index-product . cr
 
-  0 begin dup indices get counts get 0= while 1+ repeat
-  dup indices get swap 1+ dup indices get swap 1+ indices get
-  ." Part 2: " * * . cr
-
-;
+  ['] indices >body nbuckets ['] count-is-smaller array-sort
+  0 begin dup indices @ counts @ 0= while 1+ repeat
+  ." Part 2: " dup 1+ dup 1+ 3 index-product . cr ;
 
 solve bye

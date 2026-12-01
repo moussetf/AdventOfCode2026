@@ -10,9 +10,6 @@ require lib.fs
 : array>region ( a-addr1 u -- a-addr1 a-addr2 )
   cells over + ;
 
-: region>array ( a-addr1 a-addr2 -- a-addr1 u )
-  over - cell / ;
-
 : region-nonempty ( a-addr1 a-addr2 -- a-addr1 a-addr2 f )
   2dup u< ;
 
@@ -57,25 +54,18 @@ require lib.fs
         region-swap
       then
     then
-  repeat ( xt pivot a-addr1 a-addr2 ) drop -rot 2drop ( a-addr1 )
-;
+  repeat ( xt pivot a-addr1 a-addr2 ) drop -rot 2drop ( a-addr1 ) ;
 
 : region-sort ( xt a-addr1 a-addr2 -- )
-region-nonempty if ( xt a-addr1 a-addr2 )
-  2>r ( xt ; R: a-addr1 a-addr2 )
-  2r@ region-first ( xt pivot ; R: a-addr1 a-addr2 )
-  2dup drop ( xt pivot xt ) swap ( xt xt pivot )  2r@
-  region-partition ( xt a-addr3 ; R: a-addr1 a-addr2 )
-  2dup r> ( xt a-addr3 xt a-addr3 a-addr2 ; R: a-addr1 ) recurse
-  r> swap ( xt a-addr1 a-addr3 ) region-swap region-shrink-right recurse ( )
-else
-  3drop ( )
-then ;
+  region-nonempty if ( xt a-addr1 a-addr2 )
+    2>r ( xt ; R: a-addr1 a-addr2 )
+    2r@ region-first ( xt pivot ; R: a-addr1 a-addr2 )
+    2dup drop ( xt pivot xt ) swap ( xt xt pivot )  2r@
+    region-partition ( xt a-addr3 ; R: a-addr1 a-addr2 )
+    2dup r> ( xt a-addr3 xt a-addr3 a-addr2 ; R: a-addr1 ) recurse
+    r> swap ( xt a-addr1 a-addr3 ) region-swap region-shrink-right recurse ( )
+  else
+    3drop ( )
+  then ;
 
 : array-sort ( a-addr u xt -- ) -rot array>region region-sort ;
-
-\ main program
-\ 30 constant len
-\ len array vector : init len 0 do randb i vector ! loop ; init
-\ a' vector len ' < array-sort
-\ a' vector len array-print

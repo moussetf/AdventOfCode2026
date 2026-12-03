@@ -19,16 +19,15 @@ variable proglen
       'v' of 5 endof
    endcase ;
 
-: char-value-2 ( c -- u )
+: char-value-2 ( u1 -- u2 )
   dup 0= if drop 6 then ;
 : cmp2 ( u1 u2  -- f )
   char-value-2 swap char-value-2 < ;
 
 : distance ( -- u )
   0 proglen @ 0 do
-    1+ dup 6 mod ( pos' pos'%6 )
-    i cells values + @ ( pos' pos'%6 u )
-    swap - 6 mod +
+    1+ i cells values + @ ( pos' u )
+    over - 6 mod +
   loop ;
 
 : solve

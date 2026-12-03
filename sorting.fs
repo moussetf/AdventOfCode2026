@@ -41,8 +41,8 @@ require lib.fs
    2>r 2dup 2r@ region-last ( xt x xt x x' ; R: a-addr1 a-addr2 ) smaller 2r> rot ;
 
 : region-partition ( xt x a-addr1 a-addr2 -- a-addr3 )
-  \ Splits the region of cells from start to end-1 into two parts; the cells
-  \ before a-addr3 are at most n and the remaining cells are greater than x.
+  \ Splits the region into two parts; the cells before a-addr3 are at most n
+  \ and the remaining cells are greater than x.
   region-assert-nonempty
   begin region-nonempty while ( xt x a-addr1 a-addr2 )
     region-last-elt-in-order if

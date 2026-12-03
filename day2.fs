@@ -25,10 +25,7 @@ variable proglen
   char-value-2 swap char-value-2 < ;
 
 : distance ( -- u )
-  0 proglen @ 0 do
-    1+ i cells values + @ ( pos' u )
-    over - 6 mod +
-  loop ;
+  0 proglen @ 0 do 1+ i cells values + @ over - 6 mod + loop ;
 
 : solve
   prog buflen read-input-line drop proglen !

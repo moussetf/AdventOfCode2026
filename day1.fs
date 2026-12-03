@@ -1,7 +1,7 @@
 require lib.fs
 require sorting.fs
 
-100000 constant buflen
+10000 constant buflen
 create buf buflen allot
 
 : read-input-line ( c-addr u1 -- u2 f )

@@ -26,7 +26,7 @@ require lib.fs
   \ swaps the contents of the region's first and last cells
   region-assert-nonempty
   2dup region-shrink-right 2dup
- ( a b x y x y ) @ swap @ ( a b x y *y *x) rot ( a b x *y *x y ) ! swap ! ( a b ) ;
+  ( a b x y x y ) @ swap @ ( a b x y *y *x) rot ( a b x *y *x y ) ! swap ! ( a b ) ;
 
 : region-first ( a-addr1 a-addr2 -- x ) drop @ ;
 
@@ -58,9 +58,8 @@ require lib.fs
 
 : region-sort ( xt a-addr1 a-addr2 -- )
   region-nonempty if ( xt a-addr1 a-addr2 )
-    2>r ( xt ; R: a-addr1 a-addr2 )
-    2r@ region-first ( xt pivot ; R: a-addr1 a-addr2 )
-    2dup drop ( xt pivot xt ) swap ( xt xt pivot )  2r@
+    2>r 2r@ region-first ( xt x ; R: a-addr1 a-addr2 )
+    over swap 2r@ ( xt xt x a-addr1 a-addr2 ; R: a-addr1 a-addr2 )
     region-partition ( xt a-addr3 ; R: a-addr1 a-addr2 )
     2dup r> ( xt a-addr3 xt a-addr3 a-addr2 ; R: a-addr1 ) recurse
     r> swap ( xt a-addr1 a-addr3 ) region-swap region-shrink-right recurse ( )

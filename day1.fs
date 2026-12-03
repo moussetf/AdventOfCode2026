@@ -1,14 +1,13 @@
+require lib.fs
 require sorting.fs
-
-\ Input
 
 100000 constant buflen
 create buf buflen allot
 
-: read-input-line ( c-addr u1 -- u2 flag )  \ the flag indicates if something was read
-  stdin read-line throw over 0> and ;
+: read-input-line ( c-addr u1 -- u2 f )
+  stdin read-line throw ;
 
-: read-number ( c-addr u -- u )
+: read-number ( c-addr u -- n )
   0 0 2swap >number 2drop d>s ;
 
 1000 constant nbuckets
@@ -25,8 +24,10 @@ nbuckets array indices
   nbuckets 0 do i i indices ! loop
 
   begin buf buflen read-input-line while
-    buf swap read-number increment-count
-  repeat drop \ last count
+    ?dup if
+      buf swap read-number increment-count
+    then
+  repeat drop
 
   ['] indices >body nbuckets ['] count-is-larger array-sort
   ." Part 1: " 0 1 2 3 index-product . cr

@@ -54,8 +54,8 @@ variable ntrees 0 ntrees !
   u1' u2' u2 - - u2' u1' u1 - + #= and ;
 
 : is-square {: u1 u2 u1' u2' -- f :}
-  u1 u2 u1' u2' is-rotated-square
-  u2 u2' =  and ;
+  u2 u2' =
+  u1 u2 u1' u2' is-rotated-square and ;
 
 \ Count squares according to a predicate
 

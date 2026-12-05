@@ -1,17 +1,21 @@
 require lib.fs
 require sorting.fs
 
-\ The grid
-1000 constant maxnn
-create grid maxnn dup * allot
-variable nn 0 nn !
+1000 constant maxnn \ The grid is at most 1000 x 1000
+10000 constant maxtrees \ There are at most 10000 trees
 
-: read-row ( c-addr -- u2 f )
+\ Byte array holding grid data
+
+create grid maxnn dup * allot
+variable nn
+
+: read-grid-row ( c-addr -- u2 f )
   maxnn stdin read-line throw ;
 
-: read-input ( -- )
-  grid begin dup read-row while
-    ?dup if nn ! then nn @ +
+: read-grid ( -- )
+  0 nn !
+  grid begin dup read-grid-row while
+    ?dup if dup nn ! + then
   repeat 2drop ;
 
 : grid@ ( u1 u2 -- c )
@@ -25,8 +29,8 @@ variable nn 0 nn !
 
 : #= 2dup on-grid -rot grid@ '#' = and ;
 
-\ Locations of the trees
-10000 constant maxtrees
+\ Array holding locations of the trees
+
 create trees maxtrees 2* cells allot
 variable ntrees 0 ntrees !
 
@@ -41,31 +45,36 @@ variable ntrees 0 ntrees !
     then
   loop loop drop ;
 
-: square {: u1 u2 u1' u2' -- f :}
+\ Checking for squares
+
+: is-square {: u1 u2 u1' u2' -- f :}
   u1 u1' <
   u2 u2' = and
   u1 u2 u1' u1 - + #= and
-  u1' u2' u1' u1 - + #= and
-;
+  u1' u2' u1' u1 - + #= and ;
 
-: rotated-square {: u1 u2 u1' u2' -- f :}
+: is-rotated-square {: u1 u2 u1' u2' -- f :}
   u1 u1' <
-  u2 u2' < and
+  u2 u2' <= and
   u1 u2' u2 - - u2 u1' u1 - + #= and
-  u1' u2' u2 - - u2' u1' u1 - + #= and
-  u1 u2 u1' u2' square or ;
+  u1' u2' u2 - - u2' u1' u1 - + #= and ;
 
-: count-tree-pairs ( xt -- u )
+\ Count squares according to a predicate
+
+variable square-predicate
+
+: count-squares ( xt -- u )
+  square-predicate !
   0 ntrees @ 0 do
     ntrees @ i do
-     over j trees@ rot i trees@ rot execute if 1+ then
+     j trees@ i trees@ square-predicate @ execute if 1+ then
     loop
   loop ;
 
 : solve
-  read-input init-trees
-  ." Part 1: " ['] square count-tree-pairs . cr
-  ." Part 2: " ['] rotated-square count-tree-pairs . cr
+  read-grid init-trees
+  ." Part 1: " ['] is-square count-squares . cr
+  ." Part 2: " ['] is-rotated-square count-squares . cr
  ;
 
 solve bye

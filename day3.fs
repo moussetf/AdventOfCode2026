@@ -47,17 +47,15 @@ variable ntrees 0 ntrees !
 
 \ Checking for squares
 
-: is-square {: u1 u2 u1' u2' -- f :}
-  u1 u1' <
-  u2 u2' = and
-  u1 u2 u1' u1 - + #= and
-  u1' u2' u1' u1 - + #= and ;
-
 : is-rotated-square {: u1 u2 u1' u2' -- f :}
   u1 u1' <
   u2 u2' <= and
   u1 u2' u2 - - u2 u1' u1 - + #= and
   u1' u2' u2 - - u2' u1' u1 - + #= and ;
+
+: is-square {: u1 u2 u1' u2' -- f :}
+  u1 u2 u1' u2' is-rotated-square
+  u2 u2' =  and ;
 
 \ Count squares according to a predicate
 

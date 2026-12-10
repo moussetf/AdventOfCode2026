@@ -4,7 +4,7 @@ require sorting.fs
 10000 constant buflen
 create prog buflen allot
 create values buflen cells allot
-variable proglen
+0 value proglen
 
 : read-input-line ( c-addr u1 -- u2 f )
   stdin read-line throw ;
@@ -25,13 +25,13 @@ variable proglen
   char-value-2 swap char-value-2 < ;
 
 : distance ( -- u )
-  0 proglen @ 0 do 1+ i cells values + @ over - 6 mod + loop ;
+  0 proglen 0 do 1+ i cells values + @ over - 6 mod + loop ;
 
 : solve
-  prog buflen read-input-line drop proglen !
-  proglen @ 0 do i prog + C@ char-value i cells values + ! loop
+  prog buflen read-input-line drop to proglen
+  proglen 0 do i prog + C@ char-value i cells values + ! loop
   ." Part 1: " distance . cr
-  values proglen @  ['] cmp2 array-sort
+  values proglen ['] cmp2 array-sort
   ." Part 2: " distance . cr ;
 
 solve bye

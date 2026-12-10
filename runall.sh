@@ -1,8 +1,7 @@
 #!/bin/bash
 
-echo Day 1
-time gforth day1.fs < day1.in
-
-echo
-echo Day 2
-time gforth day2.fs < day2.in
+for i in $(seq 1 4); do
+  echo Day $i
+  gforth "day$i.fs" < "day$i.in"
+  echo
+done

@@ -15,7 +15,7 @@ create buf buflen allot
 : barcode@ ( u -- c )
   barcode + c@ ;
 
-: check-barcode-period ( u -- f)        \ check if the current candidate period is viable at the given offset
+: check-barcode-period ( u -- f )       \ check if the current candidate period is viable at the given offset
     dup barcode@ to ref-char
     true swap barcode-length swap do
       dup invert if leave then

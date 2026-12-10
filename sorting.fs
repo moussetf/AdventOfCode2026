@@ -1,5 +1,3 @@
-require lib.fs
-
 \ Sorting arrays
 
 \ The quicksort implementation operates on regions ( a-addr1 a-addr2 ).
@@ -64,7 +62,7 @@ require lib.fs
     2dup r> ( xt a-addr3 xt a-addr3 a-addr2 ; R: a-addr1 ) recurse
     r> swap ( xt a-addr1 a-addr3 ) region-swap region-shrink-right recurse ( )
   else
-    3drop ( )
+    drop 2drop ( )
   then ;
 
 : array-sort ( a-addr u xt -- ) -rot array>region region-sort ;

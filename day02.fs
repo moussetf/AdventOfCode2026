@@ -1,4 +1,3 @@
-require lib.fs
 require sorting.fs
 
 10000 constant buflen

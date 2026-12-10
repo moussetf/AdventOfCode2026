@@ -1,6 +1,6 @@
 #!/bin/bash
 
-for i in $(seq 1 4); do
+for i in $(seq -f '%02g' 1 4); do
   echo Day $i
   gforth "day$i.fs" < "day$i.in"
   echo

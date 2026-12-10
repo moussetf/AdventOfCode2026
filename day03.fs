@@ -1,6 +1,3 @@
-require lib.fs
-require sorting.fs
-
 1000 constant maxnn \ The grid is at most 1000 x 1000
 10000 constant maxtrees \ There are at most 10000 trees
 

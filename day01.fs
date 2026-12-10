@@ -1,4 +1,3 @@
-require lib.fs
 require sorting.fs
 
 10000 constant buflen
@@ -10,9 +9,12 @@ create buf buflen allot
 : read-number ( c-addr u -- n )
   0 0 2swap >number 2drop d>s ;
 
+: array create cells allot does> swap cells + ;
+
 1000 constant nbuckets
 nbuckets array counts
 nbuckets array indices
+
 
 : count-is-smaller ( u1 u2 -- f ) counts @ swap counts @ swap < ;
 : count-is-larger ( u1 u2 -- f ) counts @ swap counts @ swap > ;

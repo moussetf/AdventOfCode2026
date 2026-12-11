@@ -18,6 +18,9 @@ create buttons 100 cells allot  \ Array holding the buttons
 : [/X] ( u -- xt )
   noname create , latestxt does> @ / ;
 
+: [bksp] ( -- xt )
+  noname create latestxt does> drop 10 / ;
+
 : [X->Y] ( u1 u2 -- xt )
   noname create , , latestxt does>
   dup @ '0' + to swap-target cell+ @ '0' + to swap-src
@@ -29,18 +32,15 @@ create buttons 100 cells allot  \ Array holding the buttons
   noname create latestxt does>
   drop s>d 8 base ! <# #s #> decimal 0 0 2swap >number 2drop d>s ;
 
-: [bksp] ( -- xt )
-  noname create latestxt does>
-  drop 10 / ;
-
 \ Parsing the buttons from the buffer
 
-create buf 10000 cells allot
-0 value buflen
+1000 constant buflen
+create buf buflen cells allot
+0 value input-length
 0 value position
 
 : parse-number ( -- u )
-  0 0 position buf + buflen position - >number drop buf - to position d>s ;
+  0 0 position buf + input-length position - >number drop buf - to position d>s ;
 
 : parse-char ( -- c )
   position buf + c@ position 1+ to position ;
@@ -49,8 +49,8 @@ create buf 10000 cells allot
   position 1- to position ;
 
 : parse-btn ( -- f )         \ The flag indicates if there are more buttons to parse
-  begin position buflen < dup if parse-char '[' <> and then while repeat
-  position buflen = if false else
+  begin position input-length < dup if parse-char '[' <> and then while repeat
+  position input-length = if false else
     case parse-char
       '*' of parse-number [*X] endof
       '/' of parse-number [/X] endof
@@ -97,7 +97,7 @@ reachable-two value next-reachable      \ Array used for the next number of butt
   0 max-reachable 0 do reachable i + c@ if i + then loop ;
 
 : main
-  buf 10000 stdin read-line throw invert throw to buflen
+  buf buflen stdin read-line throw invert throw to input-length
   parse-buttons
 
   ." Part 1: "

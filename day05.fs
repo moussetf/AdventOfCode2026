@@ -96,7 +96,7 @@ reachable-two value next-reachable      \ Array used for the next number of butt
 : sum-reachable ( -- u )
   0 max-reachable 0 do reachable i + c@ if i + then loop ;
 
-: main
+: solve
   buf buflen stdin read-line throw invert throw to input-length
   parse-buttons
 
@@ -111,4 +111,4 @@ reachable-two value next-reachable      \ Array used for the next number of butt
   . cr
 ;
 
-main bye
+solve bye

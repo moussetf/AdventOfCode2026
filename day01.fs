@@ -15,7 +15,6 @@ create buf buflen allot
 nbuckets array counts
 nbuckets array indices
 
-
 : count-is-smaller ( u1 u2 -- f ) counts @ swap counts @ swap < ;
 : count-is-larger ( u1 u2 -- f ) counts @ swap counts @ swap > ;
 : increment-count ( u ) dup counts @ 1+ swap counts ! ;

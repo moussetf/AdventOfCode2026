@@ -41,7 +41,7 @@ create buf buflen allot
     loop
   then ;
 
-: main
+: solve
   buf to barcode
   0 begin barcode 1000 read-input-line while ( u )
     to barcode-length
@@ -56,4 +56,4 @@ create buf buflen allot
   ." Part 2: " . cr
 ;
 
-main bye
+solve bye

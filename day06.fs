@@ -54,8 +54,7 @@ create buf buflen cells allot
   max-vertex-id 0 do 0 i cells degrees + ! loop
   begin read-input-line while parse-line repeat drop
   0 max-vertex-id 0 do i degree 0> if 1+ then loop to num-vertices
-  num-vertices 0 do i dup * num-vertices = if i to nn leave then loop
- ;
+  num-vertices 0 do i dup * num-vertices = if i to nn leave then loop ;
 
 \ Computing distances from a fixed vertex in the graph
 
@@ -196,7 +195,6 @@ create yy max-vertex-id cells allot     \ Y coordinates
   compute-corner-distances
   ." Part 1: " find-central-vertex . cr
   compute-grid-coordinates
-  ." Part 2: " 2 0 do 4 0 do test-part2 rotate-grid loop flip-grid loop
-;
+  ." Part 2: " 2 0 do 4 0 do test-part2 rotate-grid loop flip-grid loop ;
 
 solve bye

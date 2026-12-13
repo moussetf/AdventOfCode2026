@@ -1,10 +1,3 @@
-\ Part 1: locate the corners based on their degrees, do a BFS, and return the
-\ ID of the last visited node.
-\
-\ Part 2: use the same BFS to compute the distances from the corner vertices,
-\ from which one can obtain the coordinates in a grid whose origin is one of
-\ the corners. Then find the transformation, and the coordinate of 2026.
-
 3000 constant max-vertex-id     \ Maximum vertex id
 47 30 constant y1 constant x1   \ Target coordinates for part 2
 29 59 constant y2 constant x2

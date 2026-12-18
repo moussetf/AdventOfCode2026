@@ -19,7 +19,7 @@ seed-buffer 6 + constant pwseed \ "<seed>"
   buf buflen read-input-line 17 - buf 17 + swap read-number to pwlen ;
 
 \ Returns the length of the stream after processing the given position u, which
-\ is (u+1)*(u+2)/2 + pwseedlen. Since this can overflow a 64-bit value we have
+\ is `(u+1)*(u+2)/2 + pwseedlen`. Since this can overflow a 64-bit value we have
 \ to return double-wide numbers.
 : len-after ( u -- ud )
   dup 1+ swap 2 + m* 1 drshift pwseedlen s>d d+ ;
@@ -30,6 +30,8 @@ seed-buffer 6 + constant pwseed \ "<seed>"
 : phase ( u1 -- u2 )
   dup pwseedlen >= if
     dup to binsearch-target
+    \ Here we need to find the smallest position u2 such that `u2 len-after` is
+    \ greater than the target position.
     0 ( hi lo ) begin 2dup > while
       2dup + 2/ \ ( hi lo mid )
       dup len-after binsearch-target s>d du> if

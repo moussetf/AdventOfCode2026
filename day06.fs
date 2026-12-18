@@ -34,9 +34,9 @@ create degrees max-vertex-id cells allot                \ Degree of each vertex
   dup if 1- swap 1+ swap then ;
 
 1000 constant buflen
-create buf buflen cells allot
+create buf buflen allot
 
-: read-input-line ( c-addr u1 -- u2 f )
+: read-input-line ( -- u2 f )
   buf buflen stdin read-line throw ;
 
 : parse-line ( u -- )

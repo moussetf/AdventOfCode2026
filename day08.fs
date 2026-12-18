@@ -24,7 +24,6 @@ seed-buffer 6 + constant pwseed \ "<seed>"
 : len-after ( u -- ud )
   dup 1+ swap 2 + m* 1 drshift pwseedlen s>d d+ ;
 
-
 \ Returns the position whose processing produced the value at the position.
 0 value binsearch-target
 : phase ( u1 -- u2 )

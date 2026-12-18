@@ -4,7 +4,7 @@ create buf buflen allot         \ Used during parsing
 create seed-buffer buflen allot \ "Seed: <seed>"
 seed-buffer 6 + constant pwseed \ "<seed>"
 0 value pwseedlen               \ Length of "<seed>"
-0 value pwstart                 \ Start index of password
+0 value pwstart                 \ Start position of password
 0 value pwlen                   \ Password length
 
 : read-number ( c-addr u -- n )
@@ -41,13 +41,13 @@ seed-buffer 6 + constant pwseed \ "<seed>"
     repeat drop
   then ;
 
-\ Returns a lower position with the same letter as the given position.
+\ Returns a lower position with the same character as the given position.
 0 value p
 : twin ( u1 -- u2 )
   dup phase to p
   p 1- len-after d>s p 2* +  swap - ;
 
-\ Return the character at the position in the stream.
+\ Returns the character at the position in the stream.
 : find-char ( u -- c )
   dup pwseedlen < if pwseed + c@ else twin recurse then ;
 
